@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #F8F8F5;
+    color: #111827;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* Visible focus for keyboard users. Older browsers that do not know :focus-visible
+     drop the second rule and simply keep the outline on every focus. */
+  a:focus, button:focus, select:focus, input:focus, [tabindex]:focus {
+    outline: 2px solid #0F766E;
+    outline-offset: 2px;
+  }
+  a:focus:not(:focus-visible), button:focus:not(:focus-visible), [tabindex]:focus:not(:focus-visible) {
+    outline: none;
+  }
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+  select { -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+}
+
+@layer components {
+  .card { background-color: #FFFFFF; border: 1px solid #E3E5E0; border-radius: 12px; }
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+  .kicker { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 16px; border-radius: 8px; font-weight: 600; font-size: 15px;
+    border: 1px solid transparent; text-decoration: none; cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+  .btn > * + * { margin-left: 8px; }
+  .btn-primary { background-color: #0F766E; color: #FFFFFF; }
+  .btn-primary:hover { background-color: #0B5E57; }
+  .btn-secondary { background-color: #FFFFFF; color: #111827; border-color: #CBCFC8; }
+  .btn-secondary:hover { background-color: #F2F3F0; }
+  .field {
+    display: block; width: 100%; min-height: 48px; padding: 0 44px 0 14px;
+    background-color: #FFFFFF; color: #111827; font-size: 16px;
+    border: 1px solid #CBCFC8; border-radius: 8px;
+  }
+  .field:hover { border-color: #9CA39A; }
+  .link { color: #0B5E57; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .link:hover { color: #111827; }
+  .skeleton { background-color: #EEF0EC; border-radius: 6px; }
+}
+
+/* Safe area for phones with a home indicator. */
+.pb-safe { padding-bottom: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+.field::placeholder { color: #6B7280; opacity: 1; }
