@@ -2,7 +2,7 @@
 
 **Community light reports and plain-language power forecasts for 10 areas of Ilorin, Kwara State. Stop guessing. Start planning.**
 
-Live demo: (added at deploy)
+**Live demo:** https://nepa-prophet-kolade4.vercel.app
 
 ---
 
